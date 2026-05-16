@@ -1,5 +1,9 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import Heading from "./components/Heading.vue";
+</script>
 
-<template></template>
+<template>
+  <Heading></Heading>
+</template>
 
 <style scoped></style>
