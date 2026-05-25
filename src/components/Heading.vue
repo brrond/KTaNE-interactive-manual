@@ -1,41 +1,42 @@
 <template>
   <div class="card">
-    <Menubar :model="items" />
+    <Menubar :model="items">
+      <template #item="{ item, props, hasSubmenu }">
+        <router-link v-if="item.route" v-slot="{ href, navigate }" :to="item.route" custom>
+          <a v-ripple :href="href" v-bind="props.action" @click="navigate">
+            <img v-if="item.img" :src="'/src/assets/' + item.img" class="h-16" />
+            <span v-else-if="item.icon" :class="item.icon" />
+            <span>{{ item.label }}</span>
+          </a>
+        </router-link>
+        <a v-else v-ripple :href="item.url" :target="item.target" v-bind="props.action">
+          <img v-if="item.img" :src="'/src/assets/' + item.img" class="h-16" />
+          <span v-else-if="item.icon" :class="item.icon" />
+          <span>{{ item.label }}</span>
+          <span v-if="hasSubmenu" class="pi pi-fw pi-angle-down" />
+        </a>
+      </template>
+    </Menubar>
   </div>
 </template>
 
 <script setup lang="ts">
+import { useModulesStore } from "@/stores/modules";
 import { Menubar } from "primevue";
 import { ref } from "vue";
-import { useRouter } from "vue-router";
 
-const router = useRouter();
+const store = useModulesStore();
 
 const items = ref([
   {
     label: "Home",
     icon: "pi pi-home",
-    command: () => {
-      router.push("/");
-    },
+    route: "/",
   },
   {
     label: "Modules",
-    icon: "pi pi-server",
-    items: [
-      {
-        label: "Placeholder 1",
-        icon: "pi pi-pencil",
-        command: () => {
-          console.log("some");
-          router.push("/some");
-        },
-      },
-      {
-        label: "Placeholder 2",
-        icon: "pi pi-pencil",
-      },
-    ],
+    icon: "pi pi-list",
+    items: store.menuItems,
   },
 ]);
 </script>

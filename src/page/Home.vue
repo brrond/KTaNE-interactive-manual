@@ -12,13 +12,15 @@
           <a href="https://bombmanual.com/">KTaNE Bomb Defusal Manual</a>
         </div>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <ModuleCard icon="pi-desktop" title="Some text" subtitle="Some other text"></ModuleCard>
-        <ModuleCard icon="pi-lock" title="Some text" subtitle="Some other text"></ModuleCard>
-        <ModuleCard icon="pi-face-smile" title="Some text" subtitle="Some other text"></ModuleCard>
-        <ModuleCard icon="pi-globe" title="Some text" subtitle="Some other text"></ModuleCard>
-        <ModuleCard icon="pi-github" title="Some text" subtitle="Some other text"></ModuleCard>
-        <ModuleCard icon="pi-shield" title="Some text" subtitle="Some other text"></ModuleCard>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <ModuleCard
+          v-for="module in modules"
+          :key="module.title"
+          :img="module.img"
+          :title="module.title"
+          :route="module.route"
+        >
+        </ModuleCard>
       </div>
     </div>
   </div>
@@ -26,6 +28,10 @@
 
 <script setup>
 import ModuleCard from "@/components/ModuleCard.vue";
+import { useModulesStore } from "@/stores/modules";
+
+const store = useModulesStore();
+const modules = store.modules;
 </script>
 
 <style scoped></style>
