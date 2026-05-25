@@ -4,54 +4,38 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { Menubar } from "primevue";
 import { ref } from "vue";
+import { useRouter } from "vue-router";
+
+const router = useRouter();
 
 const items = ref([
   {
     label: "Home",
     icon: "pi pi-home",
+    command: () => {
+      router.push("/");
+    },
   },
   {
-    label: "Features",
-    icon: "pi pi-star",
-  },
-  {
-    label: "Projects",
-    icon: "pi pi-search",
+    label: "Modules",
+    icon: "pi pi-server",
     items: [
       {
-        label: "Components",
-        icon: "pi pi-bolt",
+        label: "Placeholder 1",
+        icon: "pi pi-pencil",
+        command: () => {
+          console.log("some");
+          router.push("/some");
+        },
       },
       {
-        label: "Blocks",
-        icon: "pi pi-server",
-      },
-      {
-        label: "UI Kit",
+        label: "Placeholder 2",
         icon: "pi pi-pencil",
       },
-      {
-        label: "Templates",
-        icon: "pi pi-palette",
-        items: [
-          {
-            label: "Apollo",
-            icon: "pi pi-palette",
-          },
-          {
-            label: "Ultima",
-            icon: "pi pi-palette",
-          },
-        ],
-      },
     ],
-  },
-  {
-    label: "Contact",
-    icon: "pi pi-envelope",
   },
 ]);
 </script>

@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import Heading from "./components/Heading.vue";
+import Heading from "@/components/Heading.vue";
 </script>
 
 <template>
   <Heading></Heading>
+  <RouterView></RouterView>
 </template>
 
 <style scoped></style>
