@@ -4,3 +4,12 @@
 a {
   color: var(--color-blue-400);
 }
+
+.hover-element {
+  background-color: white;
+  transition: 0.3s;
+}
+
+.hover-element:hover {
+  background-color: darkorange;
+}
