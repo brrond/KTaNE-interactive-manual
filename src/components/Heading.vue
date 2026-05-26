@@ -4,13 +4,13 @@
       <template #item="{ item, props, hasSubmenu }">
         <router-link v-if="item.route" v-slot="{ href, navigate }" :to="item.route" custom>
           <a v-ripple :href="href" v-bind="props.action" @click="navigate">
-            <img v-if="item.img" :src="'/src/assets/' + item.img" class="h-16" />
+            <img v-if="item.img" :src="'/assets/' + item.img" class="h-16" />
             <span v-else-if="item.icon" :class="item.icon" />
             <span>{{ item.label }}</span>
           </a>
         </router-link>
         <a v-else v-ripple :href="item.url" :target="item.target" v-bind="props.action">
-          <img v-if="item.img" :src="'/src/assets/' + item.img" class="h-16" />
+          <img v-if="item.img" :src="'/assets/' + item.img" class="h-16" />
           <span v-else-if="item.icon" :class="item.icon" />
           <span>{{ item.label }}</span>
           <span v-if="hasSubmenu" class="pi pi-fw pi-angle-down" />
