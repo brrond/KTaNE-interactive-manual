@@ -20,11 +20,17 @@
         </div>
       </div>
     </div>
+    <ModalDialog v-model="dialogVisible" :header="props.help.title">
+      <div v-html="props.help.body"></div>
+    </ModalDialog>
   </content>
 </template>
 
 <script setup lang="ts">
+import { ref } from "vue";
 import { useRouter } from "vue-router";
+import ModalDialog from "./ModalDialog.vue";
+import type { ModuleHelp } from "@/stores/modules";
 
 const base = import.meta.env.BASE_URL;
 
@@ -32,11 +38,13 @@ const props = defineProps<{
   title: string;
   img: string | undefined;
   route: string;
+  help: ModuleHelp;
 }>();
 
 const router = useRouter();
+const dialogVisible = ref(false);
 
 function showHelp() {
-  alert(25);
+  dialogVisible.value = true;
 }
 </script>
