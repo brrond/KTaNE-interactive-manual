@@ -30,9 +30,7 @@
 import { ref } from "vue";
 import { useRouter } from "vue-router";
 import ModalDialog from "./ModalDialog.vue";
-import type { ModuleHelp } from "@/stores/modules";
-
-const base = import.meta.env.BASE_URL;
+import { base, type ModuleHelp } from "@/stores/modules";
 
 const props = defineProps<{
   title: string;
