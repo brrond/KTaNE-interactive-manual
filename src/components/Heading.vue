@@ -21,11 +21,9 @@
 </template>
 
 <script setup lang="ts">
-import { useModulesStore } from "@/stores/modules";
+import { base, useModulesStore } from "@/stores/modules";
 import { Menubar } from "primevue";
 import { ref } from "vue";
-
-const base = import.meta.env.BASE_URL;
 
 const store = useModulesStore();
 

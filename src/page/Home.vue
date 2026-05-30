@@ -19,6 +19,7 @@
           :img="module.img"
           :title="module.title"
           :route="module.route"
+          :help="module.help"
         >
         </ModuleCard>
       </div>
