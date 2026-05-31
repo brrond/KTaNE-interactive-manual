@@ -72,6 +72,16 @@ export const useModulesStore = defineStore("modules", {
     See Appendix A for indicator identification reference.<br>
     See Appendix B for battery identification reference.
   </p>
+  <br>
+  <p class="text-xl">
+    Follow these rules in the order they are listed. Perform the first action that applies.
+  </p>
+  <br>
+  <span class="text-2xl font-bold decoration-1 underline">Releasing a Held Button</span>
+  <br>
+  <p class="text-xl">
+    If you start holding the button down, a colored strip will light up on the right side of the module. Based on its color, you must release the button at a specific point in time.
+  </p>
 </div>
 `,
           ),
