@@ -47,7 +47,6 @@ const props = defineProps<{
 
 const router = useRouter();
 
-console.log(props.stratingQuestion);
 const currentQuestion = ref(props.stratingQuestion);
 
 const moduleAnswer = ref("");
