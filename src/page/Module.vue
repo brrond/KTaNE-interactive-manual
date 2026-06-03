@@ -42,12 +42,12 @@ import { useRouter } from "vue-router";
 
 const props = defineProps<{
   title: string;
-  stratingQuestion: Question;
+  startingQuestion: Question;
 }>();
 
 const router = useRouter();
 
-const currentQuestion = ref(props.stratingQuestion);
+const currentQuestion = ref(props.startingQuestion);
 
 const moduleAnswer = ref("");
 
