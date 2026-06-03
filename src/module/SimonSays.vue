@@ -55,47 +55,53 @@ const finish = "Finish";
 const whatIsTheNextColor = "What is the next color of the flash?";
 const howManyStrikes = "How many strikes are there?";
 
-const vowelNoStrikesAnswers: { [key: string]: string | Question } = {};
-vowelNoStrikesAnswers[red] = blue;
-vowelNoStrikesAnswers[blue] = red;
-vowelNoStrikesAnswers[green] = yellow;
-vowelNoStrikesAnswers[yellow] = green;
-vowelNoStrikesAnswers[finish] = finish;
+const vowelNoStrikesAnswers: { [key: string]: string | Question } = {
+  red: blue,
+  blue: red,
+  green: yellow,
+  yellow: green,
+  finish: finish,
+};
 
-const vowelOneStrikeAnswers: { [key: string]: string | Question } = {};
-vowelOneStrikeAnswers[red] = yellow;
-vowelOneStrikeAnswers[blue] = green;
-vowelOneStrikeAnswers[green] = blue;
-vowelOneStrikeAnswers[yellow] = red;
-vowelOneStrikeAnswers[finish] = finish;
+const vowelOneStrikeAnswers: { [key: string]: string | Question } = {
+  red: yellow,
+  blue: green,
+  green: blue,
+  yellow: red,
+  finish: finish,
+};
 
-const vowelTwoStrikesAnswers: { [key: string]: string | Question } = {};
-vowelTwoStrikesAnswers[red] = green;
-vowelTwoStrikesAnswers[blue] = red;
-vowelTwoStrikesAnswers[green] = yellow;
-vowelTwoStrikesAnswers[yellow] = blue;
-vowelTwoStrikesAnswers[finish] = finish;
+const vowelTwoStrikesAnswers: { [key: string]: string | Question } = {
+  red: green,
+  blue: red,
+  green: yellow,
+  yellow: blue,
+  finish: finish,
+};
 
-const noVowelNoStrikesAnswers: { [key: string]: string | Question } = {};
-noVowelNoStrikesAnswers[red] = blue;
-noVowelNoStrikesAnswers[blue] = yellow;
-noVowelNoStrikesAnswers[green] = green;
-noVowelNoStrikesAnswers[yellow] = red;
-noVowelNoStrikesAnswers[finish] = finish;
+const noVowelNoStrikesAnswers: { [key: string]: string | Question } = {
+  red: blue,
+  blue: yellow,
+  green: green,
+  yellow: red,
+  finish: finish,
+};
 
-const noVowelOneStrikeAnswers: { [key: string]: string | Question } = {};
-noVowelOneStrikeAnswers[red] = red;
-noVowelOneStrikeAnswers[blue] = blue;
-noVowelOneStrikeAnswers[green] = yellow;
-noVowelOneStrikeAnswers[yellow] = green;
-noVowelOneStrikeAnswers[finish] = finish;
+const noVowelOneStrikeAnswers: { [key: string]: string | Question } = {
+  red: red,
+  blue: blue,
+  green: yellow,
+  yellow: green,
+  finish: finish,
+};
 
-const noVowelTwoStrikesAnswers: { [key: string]: string | Question } = {};
-noVowelTwoStrikesAnswers[red] = yellow;
-noVowelTwoStrikesAnswers[blue] = green;
-noVowelTwoStrikesAnswers[green] = blue;
-noVowelTwoStrikesAnswers[yellow] = red;
-noVowelTwoStrikesAnswers[finish] = finish;
+const noVowelTwoStrikesAnswers: { [key: string]: string | Question } = {
+  red: yellow,
+  blue: green,
+  green: blue,
+  yellow: red,
+  finish: finish,
+};
 
 const stratingQuestion = new Question("Does the serial number contain a vowel?", {
   Yes: new Question(howManyStrikes, {
