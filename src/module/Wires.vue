@@ -1,12 +1,12 @@
 <template>
-  <Module title="Wires" route="/wires" :stratingQuestion="stratingQuestion"></Module>
+  <Module title="Wires" route="/wires" :startingQuestion="startingQuestion"></Module>
 </template>
 
 <script setup lang="ts">
 import Question from "@/model";
 import Module from "@/page/Module.vue";
 
-const stratingQuestion = new Question("How many wires are there?", {
+const startingQuestion = new Question("How many wires are there?", {
   3: new Question("Are there red wires?", {
     Yes: new Question("Is the last wire white?", {
       Yes: "Cut the last wire.",

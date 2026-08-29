@@ -55,7 +55,7 @@ const finish = "Finish";
 const whatIsTheNextColor = "What is the next color of the flash?";
 const howManyStrikes = "How many strikes are there?";
 
-const stratingQuestion = new Question("Does the serial number contain a vowel?", {
+const startingQuestion = new Question("Does the serial number contain a vowel?", {
   Yes: new Question(howManyStrikes, {
     "No Strikes": new Question(whatIsTheNextColor, {
       red: blue,
@@ -106,7 +106,7 @@ const stratingQuestion = new Question("Does the serial number contain a vowel?",
 
 const router = useRouter();
 
-const currentQuestion = ref(stratingQuestion);
+const currentQuestion = ref(startingQuestion);
 
 const accumulatedInput = ref("Current input sequence:");
 const accumulatedAnswer = ref("Current answer sequence:");

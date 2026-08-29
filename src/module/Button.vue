@@ -1,5 +1,5 @@
 <template>
-  <Module title="Button" route="/button" :stratingQuestion="stratingQuestion"></Module>
+  <Module title="Button" route="/button" :startingQuestion="startingQuestion"></Module>
 </template>
 
 <script setup lang="ts">
@@ -17,7 +17,7 @@ const releasingAHeldButton = new Question("Hold the button and look for the colo
 
 const pressAndImmediatelyRelease = "Press and immediately release the button.";
 
-const stratingQuestion = new Question('Is the button blue and says "Abort"?', {
+const startingQuestion = new Question('Is the button blue and says "Abort"?', {
   Yes: releasingAHeldButton,
   No: new Question('Is there more than 1 battery on the bomb and the button says "Detonate"?', {
     Yes: pressAndImmediatelyRelease,
