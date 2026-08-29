@@ -51,6 +51,7 @@ const finish = "Finish";
 
 // Define questions
 const colorQuestion = new Question("What is the color of the next wire?", {});
+const portQuestion = new Question("To which port is this cable connected?", {});
 colors.forEach((color) => (colorQuestion.answers[color] = portQuestion));
 colorQuestion.answers[finish] = finish;
 
