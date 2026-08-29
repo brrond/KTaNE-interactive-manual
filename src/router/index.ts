@@ -1,6 +1,7 @@
 import Button from "@/module/Button.vue";
 import SimonSays from "@/module/SimonSays.vue";
 import Wires from "@/module/Wires.vue";
+import WireSequences from "@/module/WireSequences.vue";
 import Home from "@/page/Home.vue";
 import NotFound from "@/page/NotFound.vue";
 import { createRouter, createWebHistory } from "vue-router";
@@ -12,6 +13,7 @@ const router = createRouter({
     { path: "/wires", component: Wires },
     { path: "/button", component: Button },
     { path: "/simon-says", component: SimonSays },
+    { path: "/wire-sequence", component: WireSequences },
     { path: "/:pathMatch(.*)*", component: NotFound },
   ],
 });
