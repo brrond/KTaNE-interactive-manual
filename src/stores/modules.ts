@@ -276,9 +276,9 @@ export const useModulesStore = defineStore("modules", {
           ),
         ),
         new Module(
-          "Password",
-          "password",
-          "password.png",
+          "Passwords",
+          "passwords",
+          "passwords.png",
           new ModuleHelp(
             "On the Subject of Passwords",
             `
