@@ -16,7 +16,7 @@
         <div v-if="moduleAnswer === ''">
           <span class="text-xl">{{ currentQuestion }}</span>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4">
-            <InputText placeholder="abcde" v-model="input"/>
+            <InputText placeholder="abcde" v-model="input" />
             <Button @click="nextQuestion" severity="warn">Submit</Button>
           </div>
         </div>
@@ -29,16 +29,18 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
-import { useRouter } from 'vue-router';
-import { InputText, Button } from 'primevue';
+import { computed, ref } from "vue";
+import { useRouter } from "vue-router";
+import { InputText, Button } from "primevue";
 
 const title = ref("Passwords");
 const router = useRouter();
 const moduleAnswer = ref("");
 
 const columnIndex = ref(0);
-const currentQuestion = computed(() => "Enter all characters at position " + (columnIndex.value + 1) + " of the module:");
+const currentQuestion = computed(
+  () => "Enter all characters at position " + (columnIndex.value + 1) + " of the module:",
+);
 const input = ref("");
 
 let passwords = [
@@ -82,7 +84,7 @@ let passwords = [
 function nextQuestion() {
   let chars = parseChars(input.value);
   input.value = "";
-  passwords = passwords.filter(pass => chars.includes(pass.charAt(columnIndex.value)));
+  passwords = passwords.filter((pass) => chars.includes(pass.charAt(columnIndex.value)));
   if (passwords.length === 1) {
     moduleAnswer.value = 'The answer is "' + passwords.at(0) + '"';
   } else if (passwords.length === 0) {
@@ -100,7 +102,7 @@ function parseChars(input: string) {
       continue;
     }
 
-    if (element >= 'a' && element <= 'z') {
+    if (element >= "a" && element <= "z") {
       charsForPosition.push(element);
     }
   }
