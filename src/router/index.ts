@@ -1,5 +1,6 @@
 import Button from "@/module/Button.vue";
 import ComplicatedWires from "@/module/ComplicatedWires.vue";
+import Memory from "@/module/Memory.vue";
 import Passwords from "@/module/Passwords.vue";
 import SimonSays from "@/module/SimonSays.vue";
 import WhosOnFirst from "@/module/WhosOnFirst.vue";
@@ -20,6 +21,7 @@ const router = createRouter({
     { path: "/complicated-wires", component: ComplicatedWires },
     { path: "/passwords", component: Passwords },
     { path: "/whos-on-first", component: WhosOnFirst },
+    { path: "/memory", component: Memory },
     { path: "/:pathMatch(.*)*", component: NotFound },
   ],
 });
