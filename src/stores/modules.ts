@@ -87,9 +87,9 @@ export const useModulesStore = defineStore("modules", {
           ),
         ),
         new Module(
-          "Keypad",
-          "keypad",
-          "keypad.png",
+          "Keypads",
+          "keypads",
+          "keypads.png",
           new ModuleHelp(
             "On the Subject of Keypads",
             `
