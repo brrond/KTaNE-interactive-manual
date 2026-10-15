@@ -1,3 +1,4 @@
+import IndicatorIdentificationReference from "@/appendix/IndicatorIdentificationReference.vue";
 import Button from "@/module/Button.vue";
 import ComplicatedWires from "@/module/ComplicatedWires.vue";
 import Keypads from "@/module/Keypads.vue";
@@ -24,6 +25,9 @@ const router = createRouter({
     { path: "/whos-on-first", component: WhosOnFirst },
     { path: "/memory", component: Memory },
     { path: "/keypads", component: Keypads },
+
+    { path: "/appendix-indicator-identification-reference", component: IndicatorIdentificationReference },
+
     { path: "/:pathMatch(.*)*", component: NotFound },
   ],
 });
