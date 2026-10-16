@@ -1,3 +1,6 @@
+import BatteryIdentificationReference from "@/appendix/BatteryIdentificationReference.vue";
+import IndicatorIdentificationReference from "@/appendix/IndicatorIdentificationReference.vue";
+import PortIdentificationReference from "@/appendix/PortIdentificationReference.vue";
 import Button from "@/module/Button.vue";
 import ComplicatedWires from "@/module/ComplicatedWires.vue";
 import Keypads from "@/module/Keypads.vue";
@@ -24,6 +27,20 @@ const router = createRouter({
     { path: "/whos-on-first", component: WhosOnFirst },
     { path: "/memory", component: Memory },
     { path: "/keypads", component: Keypads },
+
+    {
+      path: "/appendix-indicator-identification-reference",
+      component: IndicatorIdentificationReference,
+    },
+    {
+      path: "/appendix-battery-identification-reference",
+      component: BatteryIdentificationReference,
+    },
+    {
+      path: "/appendix-port-identification-reference",
+      component: PortIdentificationReference,
+    },
+
     { path: "/:pathMatch(.*)*", component: NotFound },
   ],
 });

@@ -27,6 +27,16 @@ export class Module {
   }
 }
 
+export class Appendix {
+  title: string;
+  route: string;
+
+  constructor(title: string, route: string) {
+    this.title = title;
+    this.route = route;
+  }
+}
+
 export const useModulesStore = defineStore("modules", {
   state: () => {
     return {
@@ -299,6 +309,20 @@ export const useModulesStore = defineStore("modules", {
           ),
         ),
       ] as Module[],
+      appendices: [
+        new Appendix(
+          "Appendix A: Indicator Identification Reference",
+          "appendix-indicator-identification-reference",
+        ),
+        new Appendix(
+          "Appendix B: Battery Identification Reference",
+          "appendix-battery-identification-reference",
+        ),
+        new Appendix(
+          "Appendix C: Port Identification Reference",
+          "appendix-port-identification-reference",
+        ),
+      ] as Appendix[],
     };
   },
   getters: {
@@ -309,6 +333,16 @@ export const useModulesStore = defineStore("modules", {
           label: module.title,
           img: module.img,
           route: module.route,
+        }),
+      );
+      return items;
+    },
+    appendixMenuItems(state): MenuItem {
+      const items: MenuItem[] = [];
+      state.appendices.forEach((appendix) =>
+        items.push({
+          label: appendix.title,
+          route: appendix.route,
         }),
       );
       return items;
