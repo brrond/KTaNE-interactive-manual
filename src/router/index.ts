@@ -5,6 +5,7 @@ import Button from "@/module/Button.vue";
 import ComplicatedWires from "@/module/ComplicatedWires.vue";
 import Keypads from "@/module/Keypads.vue";
 import Memory from "@/module/Memory.vue";
+import MorseCode from "@/module/MorseCode.vue";
 import Passwords from "@/module/Passwords.vue";
 import SimonSays from "@/module/SimonSays.vue";
 import WhosOnFirst from "@/module/WhosOnFirst.vue";
@@ -27,6 +28,7 @@ const router = createRouter({
     { path: "/whos-on-first", component: WhosOnFirst },
     { path: "/memory", component: Memory },
     { path: "/keypads", component: Keypads },
+    { path: "/morse-code", component: MorseCode },
 
     {
       path: "/appendix-indicator-identification-reference",
