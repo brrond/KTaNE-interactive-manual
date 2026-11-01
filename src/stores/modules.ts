@@ -27,6 +27,16 @@ export class Module {
   }
 }
 
+export class Appendix {
+  title: string;
+  route: string;
+
+  constructor(title: string, route: string) {
+    this.title = title;
+    this.route = route;
+  }
+}
+
 export const useModulesStore = defineStore("modules", {
   state: () => {
     return {
@@ -72,14 +82,24 @@ export const useModulesStore = defineStore("modules", {
     See Appendix A for indicator identification reference.<br>
     See Appendix B for battery identification reference.
   </p>
+  <br>
+  <p class="text-xl">
+    Follow these rules in the order they are listed. Perform the first action that applies.
+  </p>
+  <br>
+  <span class="text-2xl font-bold decoration-1 underline">Releasing a Held Button</span>
+  <br>
+  <p class="text-xl">
+    If you start holding the button down, a colored strip will light up on the right side of the module. Based on its color, you must release the button at a specific point in time.
+  </p>
 </div>
 `,
           ),
         ),
         new Module(
-          "Keypad",
-          "keypad",
-          "keypad.png",
+          "Keypads",
+          "keypads",
+          "keypads.png",
           new ModuleHelp(
             "On the Subject of Keypads",
             `
@@ -266,9 +286,9 @@ export const useModulesStore = defineStore("modules", {
           ),
         ),
         new Module(
-          "Password",
-          "password",
-          "password.png",
+          "Passwords",
+          "passwords",
+          "passwords.png",
           new ModuleHelp(
             "On the Subject of Passwords",
             `
@@ -289,6 +309,20 @@ export const useModulesStore = defineStore("modules", {
           ),
         ),
       ] as Module[],
+      appendices: [
+        new Appendix(
+          "Appendix A: Indicator Identification Reference",
+          "appendix-indicator-identification-reference",
+        ),
+        new Appendix(
+          "Appendix B: Battery Identification Reference",
+          "appendix-battery-identification-reference",
+        ),
+        new Appendix(
+          "Appendix C: Port Identification Reference",
+          "appendix-port-identification-reference",
+        ),
+      ] as Appendix[],
     };
   },
   getters: {
@@ -299,6 +333,16 @@ export const useModulesStore = defineStore("modules", {
           label: module.title,
           img: module.img,
           route: module.route,
+        }),
+      );
+      return items;
+    },
+    appendixMenuItems(state): MenuItem {
+      const items: MenuItem[] = [];
+      state.appendices.forEach((appendix) =>
+        items.push({
+          label: appendix.title,
+          route: appendix.route,
         }),
       );
       return items;

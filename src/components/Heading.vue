@@ -38,5 +38,10 @@ const items = ref([
     icon: "pi pi-list",
     items: store.menuItems,
   },
+  {
+    label: "Appendix",
+    icon: "pi pi-book",
+    items: store.appendixMenuItems,
+  },
 ]);
 </script>
