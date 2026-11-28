@@ -16,3 +16,6 @@ This project aims to make the expert's role easier:
 
 No AI is used in this project. The idea behind the project is to learn something new and to challenge myself into developing some simple, but interesting algorithms. This goal can only be achieved, if no AI is used for code generation.
 
+## License
+
+This project is licensed under [GNU Affero General Public License v3](./LICENSE.md).
