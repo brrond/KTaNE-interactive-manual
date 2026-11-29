@@ -329,6 +329,27 @@ export const useModulesStore = defineStore("modules", {
 `,
           ),
         ),
+        new Module(
+          "Capacitor Discharge",
+          "capacitor-discharge",
+          "capacitor-discharge.png",
+          new ModuleHelp(
+            "On the Subject of Capacitor Discharge",
+            `
+<div>
+  <p class="italic" class="text-xs">
+    I'm going to guess that this is just meant to occupy your attention, because otherwise this is some shoddy electronics work.
+  </p>
+  <br>
+  <p class="text-xl">
+    <ul class="list-decimal">
+      <li>Discharge the capacitor before it overloads by holding down the lever.</li>
+    </ul>
+  </p>
+</div>
+`,
+          ),
+        ),
       ] as Module[],
       appendices: [
         new Appendix(
