@@ -1,51 +1,31 @@
 <template>
-  <div class="bg-surface-0 dark:bg-surface-950 px-6 md:px-12 lg:px-20 py-20 text-center">
-    <div class="flex flex-col gap-6">
-      <div class="flex flex-col items-center gap-4">
-        <div class="font-bold text-3xl leading-tight">
-          <span class="text-surface-900 dark:text-surface-0">On the Subject of {{ title }}</span>
-        </div>
-        <a
-          @click="
-            router.push($route.path);
-            router.go(0);
-          "
-          class="text-surface-900 dark:text-surface-0"
-          >Go back to {{ title }}</a
-        >
-        <div>
-          <div v-if="message.length !== 0">
-            <span class="text-xl">{{ message }}</span
-            ><br />
-            <InputText
-              v-if="stage !== 6"
-              placeholder="1234"
-              :invalid="!isInputValid()"
-              v-model="input"
-            />
-          </div>
-          <div v-if="stage !== 6">
-            <span class="text-xl">What number is shown on display?</span>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4">
-              <Card
-                class="hover-element"
-                v-for="key in displayNumbers"
-                :key="key"
-                @click="enter(key)"
-              >
-                <template #title>{{ key }}</template>
-              </Card>
-            </div>
-          </div>
-          <span v-else class="text-xl">Well done!</span><br />
+  <ModuleBase :title="title">
+    <div>
+      <div v-if="message.length !== 0">
+        <span class="text-xl">{{ message }}</span
+        ><br />
+        <InputText
+          v-if="stage !== 6"
+          placeholder="1234"
+          :invalid="!isInputValid()"
+          v-model="input"
+        />
+      </div>
+      <div v-if="stage !== 6">
+        <span class="text-xl">What number is shown on display?</span>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4">
+          <Card class="hover-element" v-for="key in displayNumbers" :key="key" @click="enter(key)">
+            <template #title>{{ key }}</template>
+          </Card>
         </div>
       </div>
+      <span v-else class="text-xl">Well done!</span><br />
     </div>
-  </div>
+  </ModuleBase>
 </template>
 
 <script setup lang="ts">
-import router from "@/router";
+import ModuleBase from "@/page/ModuleBase.vue";
 import { Card, InputText } from "primevue";
 import { ref, type Ref } from "vue";
 

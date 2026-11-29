@@ -2,6 +2,7 @@ import BatteryIdentificationReference from "@/appendix/BatteryIdentificationRefe
 import IndicatorIdentificationReference from "@/appendix/IndicatorIdentificationReference.vue";
 import PortIdentificationReference from "@/appendix/PortIdentificationReference.vue";
 import Button from "@/module/Button.vue";
+import CapacitorDischarge from "@/module/CapacitorDischarge.vue";
 import ComplicatedWires from "@/module/ComplicatedWires.vue";
 import Keypads from "@/module/Keypads.vue";
 import Maze from "@/module/Maze.vue";
@@ -9,6 +10,7 @@ import Memory from "@/module/Memory.vue";
 import MorseCode from "@/module/MorseCode.vue";
 import Passwords from "@/module/Passwords.vue";
 import SimonSays from "@/module/SimonSays.vue";
+import VentingGas from "@/module/VentingGas.vue";
 import WhosOnFirst from "@/module/WhosOnFirst.vue";
 import Wires from "@/module/Wires.vue";
 import WireSequences from "@/module/WireSequences.vue";
@@ -31,6 +33,8 @@ const router = createRouter({
     { path: "/keypads", component: Keypads },
     { path: "/morse-code", component: MorseCode },
     { path: "/maze", component: Maze },
+    { path: "/venting-gas", component: VentingGas },
+    { path: "/capacitor-discharge", component: CapacitorDischarge },
 
     {
       path: "/appendix-indicator-identification-reference",
