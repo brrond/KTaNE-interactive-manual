@@ -1,74 +1,57 @@
 <template>
-  <div class="bg-surface-0 dark:bg-surface-950 px-6 md:px-12 lg:px-20 py-20 text-center">
-    <div class="flex flex-col gap-6">
-      <div class="flex flex-col items-center gap-4">
-        <div class="font-bold text-3xl leading-tight">
-          <span class="text-surface-900 dark:text-surface-0">On the Subject of {{ title }}</span>
+  <ModuleBase :title="title">
+    <div v-if="state !== 'done'">
+      <div v-if="state === 'step-1'">
+        <div v-if="answer.length !== 0">
+          <span class="text-xl">The answer for the stage is (left to right, top to bottom):</span>
+          <div class="grid grid-cols-4 gap-4">
+            <Card v-for="word in answer" :key="word">
+              <template #title>{{ word }}</template>
+            </Card>
+          </div>
+          <br />
         </div>
-        <a
-          @click="
-            router.push($route.path);
-            router.go(0);
-          "
-          class="text-surface-900 dark:text-surface-0"
-          >Go back to {{ title }}</a
-        >
-        <div v-if="state !== 'done'">
-          <div v-if="state === 'step-1'">
-            <div v-if="answer.length !== 0">
-              <span class="text-xl"
-                >The answer for the stage is (left to right, top to bottom):</span
-              >
-              <div class="grid grid-cols-4 gap-4">
-                <Card v-for="word in answer" :key="word">
-                  <template #title>{{ word }}</template>
-                </Card>
-              </div>
-              <br />
-            </div>
-            <span class="text-xl">Enter the word shown on display:</span>
+        <span class="text-xl">Enter the word shown on display:</span>
 
-            <form @submit="goToStep2">
-              <div class="grid grid-cols-2 gap-4">
-                <InputText placeholder="display" v-model="input" />
-                <Button type="submit" severity="warn">Submit</Button>
-              </div>
-            </form>
-            <br />
-            <Button v-if="answer.length !== 0" @click="state = 'done'" severity="warn">Done</Button>
+        <form @submit="goToStep2">
+          <div class="grid grid-cols-2 gap-4">
+            <InputText placeholder="display" v-model="input" />
+            <Button type="submit" severity="warn">Submit</Button>
           </div>
-          <div v-else>
-            <span class="text-xl">Enter the word shown on this position:</span>
-            <div class="pl-36">
-              <div class="grid grid-cols-[80px_80px] gap-4">
-                <div
-                  v-for="i in 6"
-                  class="border-2 h-20 w-20"
-                  :class="position2read === i ? 'bg-black' : 'bg-white'"
-                ></div>
-              </div>
-            </div>
-            <br />
-            <form @submit="goToStep1">
-              <div class="grid grid-cols-2 gap-4">
-                <InputText placeholder="display" v-model="input" />
-                <Button type="submit" severity="warn">Submit</Button>
-              </div>
-            </form>
+        </form>
+        <br />
+        <Button v-if="answer.length !== 0" @click="state = 'done'" severity="warn">Done</Button>
+      </div>
+      <div v-else>
+        <span class="text-xl">Enter the word shown on this position:</span>
+        <div class="pl-36">
+          <div class="grid grid-cols-[80px_80px] gap-4">
+            <div
+              v-for="i in 6"
+              class="border-2 h-20 w-20"
+              :class="position2read === i ? 'bg-black' : 'bg-white'"
+            ></div>
           </div>
         </div>
-        <div v-else>
-          <span class="text-xl">Congratulations!</span>
-        </div>
+        <br />
+        <form @submit="goToStep1">
+          <div class="grid grid-cols-2 gap-4">
+            <InputText placeholder="display" v-model="input" />
+            <Button type="submit" severity="warn">Submit</Button>
+          </div>
+        </form>
       </div>
     </div>
-  </div>
+    <div v-else>
+      <span class="text-xl">Congratulations!</span>
+    </div>
+  </ModuleBase>
 </template>
 
 <script setup lang="ts">
-import { computed, ref, type Ref } from "vue";
-import { useRouter } from "vue-router";
+import { ref, type Ref } from "vue";
 import { InputText, Button, Card } from "primevue";
+import ModuleBase from "@/page/ModuleBase.vue";
 
 /*
 There can be 6 positions like this:
@@ -578,7 +561,6 @@ function getAnswerFromInput(str: string): string[] {
 }
 
 const title = "Who's on First";
-const router = useRouter();
 const input = ref("");
 const position2read = ref(0);
 const answer: Ref<string[]> = ref([]);

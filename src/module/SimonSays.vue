@@ -1,49 +1,33 @@
 <template>
-  <div class="bg-surface-0 dark:bg-surface-950 px-6 md:px-12 lg:px-20 py-20 text-center">
-    <div class="flex flex-col gap-6">
-      <div class="flex flex-col items-center gap-4">
-        <div class="font-bold text-3xl leading-tight">
-          <span class="text-surface-900 dark:text-surface-0">On the Subject of {{ title }}</span>
-        </div>
-        <a
-          @click="
-            router.push($route.path);
-            router.go(0);
-          "
-          class="text-surface-900 dark:text-surface-0"
-          >Go back to {{ title }}</a
+  <ModuleBase :title="title">
+    <div v-if="moduleAnswer === ''">
+      <div>
+        <span class="text-xl">{{ accumulatedInput }}</span
+        ><br />
+        <span class="text-xl font-bold">{{ accumulatedAnswer }}</span>
+      </div>
+      <span class="text-xl">{{ currentQuestion.question }}</span>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4">
+        <Card
+          class="hover-element"
+          v-for="(_, key) in currentQuestion.answers"
+          :key="key"
+          @click="nextQuestion(key)"
         >
-        <div v-if="moduleAnswer === ''">
-          <div>
-            <span class="text-xl">{{ accumulatedInput }}</span
-            ><br />
-            <span class="text-xl font-bold">{{ accumulatedAnswer }}</span>
-          </div>
-          <span class="text-xl">{{ currentQuestion.question }}</span>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4">
-            <Card
-              class="hover-element"
-              v-for="(_, key) in currentQuestion.answers"
-              :key="key"
-              @click="nextQuestion(key)"
-            >
-              <template #title>{{ key }}</template>
-            </Card>
-          </div>
-        </div>
-        <div v-else>
-          <span class="text-xl">{{ moduleAnswer }}</span>
-        </div>
+          <template #title>{{ key }}</template>
+        </Card>
       </div>
     </div>
-  </div>
+    <div v-else>
+      <span class="text-xl">{{ moduleAnswer }}</span>
+    </div>
+  </ModuleBase>
 </template>
 
 <script setup lang="ts">
 import Question from "@/model";
 import { Card } from "primevue";
 import { ref } from "vue";
-import { useRouter } from "vue-router";
 
 const title = ref("Simon Says");
 
@@ -103,8 +87,6 @@ const startingQuestion = new Question("Does the serial number contain a vowel?",
     }),
   }),
 });
-
-const router = useRouter();
 
 const currentQuestion = ref(startingQuestion);
 
