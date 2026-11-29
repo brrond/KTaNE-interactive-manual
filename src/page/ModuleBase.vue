@@ -5,14 +5,9 @@
         <div class="font-bold text-3xl leading-tight">
           <span class="text-surface-900 dark:text-surface-0">On the Subject of {{ title }}</span>
         </div>
-        <a
-          @click="
-            router.push($route.path);
-            router.go(0);
-          "
-          class="text-surface-900 dark:text-surface-0"
-          >Go back to {{ title }}</a
-        >
+        <button @click="reloadView()" class="text-surface-900 dark:text-surface-0 text-blue-400">
+          Go back to {{ title }}
+        </button>
         <slot></slot>
       </div>
     </div>
@@ -20,11 +15,9 @@
 </template>
 
 <script setup lang="ts">
-import { useRouter } from "vue-router";
+import { reloadView } from "@/useReload";
 
 const props = defineProps<{
   title: string;
 }>();
-
-const router = useRouter();
 </script>
