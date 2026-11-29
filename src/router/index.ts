@@ -9,6 +9,7 @@ import Memory from "@/module/Memory.vue";
 import MorseCode from "@/module/MorseCode.vue";
 import Passwords from "@/module/Passwords.vue";
 import SimonSays from "@/module/SimonSays.vue";
+import VentingGas from "@/module/VentingGas.vue";
 import WhosOnFirst from "@/module/WhosOnFirst.vue";
 import Wires from "@/module/Wires.vue";
 import WireSequences from "@/module/WireSequences.vue";
@@ -31,6 +32,7 @@ const router = createRouter({
     { path: "/keypads", component: Keypads },
     { path: "/morse-code", component: MorseCode },
     { path: "/maze", component: Maze },
+    { path: "/venting-gas", component: VentingGas },
 
     {
       path: "/appendix-indicator-identification-reference",

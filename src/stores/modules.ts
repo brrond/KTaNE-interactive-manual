@@ -308,6 +308,27 @@ export const useModulesStore = defineStore("modules", {
 `,
           ),
         ),
+        new Module(
+          "Venting Gas",
+          "venting-gas",
+          "venting-gas.png",
+          new ModuleHelp(
+            "On the Subject of Venting Gas",
+            `
+<div>
+  <p class="italic" class="text-xs">
+    Computer hacking is hard work! Well, it usually is. This job could probably be performed by a simple drinking bird pressing the same key over and over again.
+  </p>
+  <br>
+  <p class="text-xl">
+    <ul class="list-decimal">
+      <li>Respond to the computer prompts by pressing "Y" for "Yes" or "N" for "No".</li>
+    </ul>
+  </p>
+</div>
+`,
+          ),
+        ),
       ] as Module[],
       appendices: [
         new Appendix(
