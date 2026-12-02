@@ -1,75 +1,60 @@
 <template>
-  <div class="bg-surface-0 dark:bg-surface-950 px-6 md:px-12 lg:px-20 py-20 text-center">
-    <div class="flex flex-col gap-6">
-      <div class="flex flex-col items-center gap-4">
-        <div class="font-bold text-3xl leading-tight">
-          <span class="text-surface-900 dark:text-surface-0">On the Subject of {{ title }}</span>
-        </div>
-        <a
-          @click="
-            router.push($route.path);
-            router.go(0);
-          "
-          class="text-surface-900 dark:text-surface-0"
-          >Go back to {{ title }}</a
+  <ModuleBase :title="title">
+    <div class="grid grid-cols-3 gap-12">
+      <table class="w-full text-sm text-left rtl:text-right text-body">
+        <thead
+          class="text-sm text-body bg-neutral-secondary-soft border-b rounded-base border-default"
         >
-        <div class="grid grid-cols-3 gap-12">
-          <table class="w-full text-sm text-left rtl:text-right text-body">
-            <thead
-              class="text-sm text-body bg-neutral-secondary-soft border-b rounded-base border-default"
-            >
-              <tr>
-                <th scope="col" class="px-6 py-3 font-medium text-lg">Letter</th>
-                <th scope="col" class="px-6 py-3 font-medium text-lg">Code</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="bg-neutral-primary border-b border-default" v-for="val in morseCodeTable1">
-                <td class="px-6 py-4 text-2xl">{{ val[0] }}</td>
-                <td class="px-6 py-4 text-3xl">{{ val[1].split("").join(" ") }}</td>
-              </tr>
-            </tbody>
-          </table>
-          <table class="w-full text-sm text-left rtl:text-right text-body">
-            <thead
-              class="text-sm text-body bg-neutral-secondary-soft border-b rounded-base border-default"
-            >
-              <tr>
-                <th scope="col" class="px-6 py-3 font-medium text-lg">Letter</th>
-                <th scope="col" class="px-6 py-3 font-medium text-lg">Code</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="bg-neutral-primary border-b border-default" v-for="val in morseCodeTable2">
-                <td class="px-6 py-4 text-2xl">{{ val[0] }}</td>
-                <td class="px-6 py-4 text-3xl">{{ val[1].split("").join(" ") }}</td>
-              </tr>
-            </tbody>
-          </table>
-          <table class="w-full text-sm text-left rtl:text-right text-body">
-            <thead
-              class="text-sm text-body bg-neutral-secondary-soft border-b rounded-base border-default"
-            >
-              <tr>
-                <th scope="col" class="px-6 py-3 font-medium text-lg">Word</th>
-                <th scope="col" class="px-6 py-3 font-medium text-lg">Respond</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="bg-neutral-primary border-b border-default" v-for="(val, key) in answers">
-                <td class="px-6 py-4 text-2xl">{{ key }}</td>
-                <td class="px-6 py-4 text-3xl">{{ val }} Mhz</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+          <tr>
+            <th scope="col" class="px-6 py-3 font-medium text-lg">Letter</th>
+            <th scope="col" class="px-6 py-3 font-medium text-lg">Code</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="bg-neutral-primary border-b border-default" v-for="val in morseCodeTable1">
+            <td class="px-6 py-4 text-2xl">{{ val[0] }}</td>
+            <td class="px-6 py-4 text-3xl">{{ val[1].split("").join(" ") }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <table class="w-full text-sm text-left rtl:text-right text-body">
+        <thead
+          class="text-sm text-body bg-neutral-secondary-soft border-b rounded-base border-default"
+        >
+          <tr>
+            <th scope="col" class="px-6 py-3 font-medium text-lg">Letter</th>
+            <th scope="col" class="px-6 py-3 font-medium text-lg">Code</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="bg-neutral-primary border-b border-default" v-for="val in morseCodeTable2">
+            <td class="px-6 py-4 text-2xl">{{ val[0] }}</td>
+            <td class="px-6 py-4 text-3xl">{{ val[1].split("").join(" ") }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <table class="w-full text-sm text-left rtl:text-right text-body">
+        <thead
+          class="text-sm text-body bg-neutral-secondary-soft border-b rounded-base border-default"
+        >
+          <tr>
+            <th scope="col" class="px-6 py-3 font-medium text-lg">Word</th>
+            <th scope="col" class="px-6 py-3 font-medium text-lg">Respond</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="bg-neutral-primary border-b border-default" v-for="(val, key) in answers">
+            <td class="px-6 py-4 text-2xl">{{ key }}</td>
+            <td class="px-6 py-4 text-3xl">{{ val }} Mhz</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
-  </div>
+  </ModuleBase>
 </template>
 
 <script setup lang="ts">
-import router from "@/router";
+import ModuleBase from "@/page/ModuleBase.vue";
 
 const title = "Morse Code";
 const morseCode: Map<string, string> = new Map();

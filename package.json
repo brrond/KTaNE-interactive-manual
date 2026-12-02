@@ -1,6 +1,11 @@
 {
   "name": "ktane-interactive-manual",
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "homepage": "https://github.com/brrond/KTaNE-interactive-manual",
+  "bugs": {
+    "url": "https://github.com/brrond/KTaNE-interactive-manual/issues"
+  },
+  "license": "AGPL-3.0-or-later",
   "private": true,
   "type": "module",
   "scripts": {
@@ -13,7 +18,7 @@
     "lint": "run-s lint:*",
     "lint:oxlint": "oxlint . --fix",
     "lint:eslint": "eslint . --fix --cache",
-    "format": "prettier --write --experimental-cli src/"
+    "format": "prettier --write --experimental-cli src/ index.html"
   },
   "dependencies": {
     "@primeuix/themes": "^2.0.3",

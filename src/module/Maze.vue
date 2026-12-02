@@ -1,40 +1,25 @@
 <template>
-  <div class="bg-surface-0 dark:bg-surface-950 px-6 md:px-12 lg:px-20 py-20 text-center">
-    <div class="flex flex-col gap-6">
-      <div class="flex flex-col items-center gap-4">
-        <div class="font-bold text-3xl leading-tight">
-          <span class="text-surface-900 dark:text-surface-0">On the Subject of {{ title }}</span>
-        </div>
-        <a
-          @click="
-            router.push($route.path);
-            router.go(0);
-          "
-          class="text-surface-900 dark:text-surface-0"
-          >Go back to {{ title }}</a
-        >
-        <div class="grid grid-cols-3 gap-24">
+  <ModuleBase :title="title">
+    <div class="grid grid-cols-3 gap-24">
+      <div
+        class="inline-grid border-4 border-amber-400 grid-cols-[repeat(5,2rem_0.3rem)_2rem] grid-rows-[repeat(5,2rem_0.30rem)_2rem]"
+        v-for="(maze, mazeIndex) in mazes"
+      >
+        <template v-for="(row, rowIndex) in maze">
           <div
-            class="inline-grid border-4 border-amber-400 grid-cols-[repeat(5,2rem_0.3rem)_2rem] grid-rows-[repeat(5,2rem_0.30rem)_2rem]"
-            v-for="(maze, mazeIndex) in mazes"
+            v-for="(val, columnIndex) in row"
+            :class="getCellClass(val, mazeIndex, rowIndex, columnIndex)"
           >
-            <template v-for="(row, rowIndex) in maze">
-              <div
-                v-for="(val, columnIndex) in row"
-                :class="getCellClass(val, mazeIndex, rowIndex, columnIndex)"
-              >
-                {{ rowIndex % 2 == 0 && columnIndex % 2 == 0 ? "•" : "" }}
-              </div>
-            </template>
+            {{ rowIndex % 2 == 0 && columnIndex % 2 == 0 ? "•" : "" }}
           </div>
-        </div>
+        </template>
       </div>
     </div>
-  </div>
+  </ModuleBase>
 </template>
 
 <script setup lang="ts">
-import router from "@/router";
+import ModuleBase from "@/page/ModuleBase.vue";
 
 const title = "Maze";
 const mazes: boolean[][][] = [

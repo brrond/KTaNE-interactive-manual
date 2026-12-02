@@ -1,47 +1,32 @@
 <template>
-  <div class="bg-surface-0 dark:bg-surface-950 px-6 md:px-12 lg:px-20 py-20 text-center">
-    <div class="flex flex-col gap-6">
-      <div class="flex flex-col items-center gap-4">
-        <div class="font-bold text-3xl leading-tight">
-          <span class="text-surface-900 dark:text-surface-0">On the Subject of {{ title }}</span>
-        </div>
-        <a
-          @click="
-            router.push($route.path);
-            router.go(0);
-          "
-          class="text-surface-900 dark:text-surface-0"
-          >Go back to {{ title }}</a
+  <ModuleBase :title="title">
+    <div class="grid grid-cols-6 gap-12">
+      <div v-for="columnIndex in columns.length">
+        <Card
+          v-for="char in columns.at(columnIndex - 1)"
+          :class="{ 'hover-element': isActive(columnIndex - 1, char) }"
+          @click="inputChar(char)"
         >
-        <div class="grid grid-cols-6 gap-12">
-          <div v-for="columnIndex in columns.length">
-            <Card
-              v-for="char in columns.at(columnIndex - 1)"
-              :class="{ 'hover-element': isActive(columnIndex - 1, char) }"
-              @click="inputChar(char)"
+          <template #title>
+            <span
+              class="text-4xl"
+              :class="{
+                'text-black': isActive(columnIndex - 1, char),
+                'text-gray-100': !isActive(columnIndex - 1, char),
+              }"
+              >{{ char }}</span
             >
-              <template #title>
-                <span
-                  class="text-4xl"
-                  :class="{
-                    'text-black': isActive(columnIndex - 1, char),
-                    'text-gray-100': !isActive(columnIndex - 1, char),
-                  }"
-                  >{{ char }}</span
-                >
-              </template>
-            </Card>
-          </div>
-        </div>
+          </template>
+        </Card>
       </div>
     </div>
-  </div>
+  </ModuleBase>
 </template>
 
 <script setup lang="ts">
-import router from "@/router";
+import ModuleBase from "@/page/ModuleBase.vue";
 import { Card } from "primevue";
-import { ref, watch, type Ref } from "vue";
+import { ref, type Ref } from "vue";
 
 const title = "Keypdas";
 const columns = [
