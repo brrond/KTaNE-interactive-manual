@@ -14,7 +14,7 @@ This project aims to make the expert's role easier:
 
 ## Usage of AI
 
-No AI is used in this project. The idea behind the project is to create to challenge yourself into developing some simple, but interesting algorithms. This goal can only be achieved, if no AI is used for code generation.
+No AI is used for this project.
 
 ## License
 
