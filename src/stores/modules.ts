@@ -350,6 +350,30 @@ export const useModulesStore = defineStore("modules", {
 `,
           ),
         ),
+        new Module(
+          "Knobs",
+          "knobs",
+          "knobs.png",
+          new ModuleHelp(
+            "On the Subject of Knobs",
+            `
+<div>
+  <p class="italic" class="text-xs">
+    Needlessly complicated and endlessly needy. Imagine if such expertise were used to make something other than diabolical puzzles.
+  </p>
+  <br>
+  <p class="text-xl">
+    <ul class="list-decimal">
+      <li>The knob can be turned to one of four different positions.</li>
+      <li>The knob must be in the correct position when this module's timer hits zero.</li>
+      <li>The correct position can be determined by the on/off configuration of the twelve LEDs.</li>
+      <li>Knob positions are relative to the "UP" label, which may have rotated.</li>
+    </ul>
+  </p>
+</div>
+`,
+          ),
+        ),
       ] as Module[],
       appendices: [
         new Appendix(

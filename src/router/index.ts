@@ -5,6 +5,7 @@ import Button from "@/module/Button.vue";
 import CapacitorDischarge from "@/module/CapacitorDischarge.vue";
 import ComplicatedWires from "@/module/ComplicatedWires.vue";
 import Keypads from "@/module/Keypads.vue";
+import Knobs from "@/module/Knobs.vue";
 import Maze from "@/module/Maze.vue";
 import Memory from "@/module/Memory.vue";
 import MorseCode from "@/module/MorseCode.vue";
@@ -35,6 +36,7 @@ const router = createRouter({
     { path: "/maze", component: Maze },
     { path: "/venting-gas", component: VentingGas },
     { path: "/capacitor-discharge", component: CapacitorDischarge },
+    { path: "/knobs", component: Knobs },
 
     {
       path: "/appendix-indicator-identification-reference",
