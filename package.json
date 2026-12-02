@@ -1,6 +1,11 @@
 {
   "name": "ktane-interactive-manual",
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "homepage": "https://github.com/brrond/KTaNE-interactive-manual",
+  "bugs": {
+    "url": "https://github.com/brrond/KTaNE-interactive-manual/issues"
+  },
+  "license": "AGPL-3.0-or-later",
   "private": true,
   "type": "module",
   "scripts": {
