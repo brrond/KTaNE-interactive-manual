@@ -16,6 +16,12 @@
           <span v-if="hasSubmenu" class="pi pi-fw pi-angle-down" />
         </a>
       </template>
+      <template #end>
+        <a :href="github.route" class="px-2">
+          <span :class="github.icon" class="px-1" />
+          <span>{{ github.label }}</span>
+        </a>
+      </template>
     </Menubar>
   </div>
 </template>
@@ -44,4 +50,10 @@ const items = ref([
     items: store.appendixMenuItems,
   },
 ]);
+
+const github = ref({
+  label: "GitHub",
+  icon: "pi pi-github",
+  route: "https://github.com/brrond/KTaNE-interactive-manual",
+});
 </script>
